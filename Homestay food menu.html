@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Homestay food menu</title>
+<meta name="claude:search" content="A simple one-page food menu for a homestay, with breakfast, lunch, snacks and dinner sections and sample prices in rupees. Green and white, easy to read on a phone.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: single column, leaf-green header, sections of dish + price rows */
+:root{--bg:#f5f8f3;--fg:#18261c;--muted:#56685a;--accent:#1f6b3a;--on:#ffffff;--line:#cfdccd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a13;--fg:#e8f0e8;--muted:#9fb3a3;--accent:#7fca93;--on:#0d1a11;--line:#2b3d30;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a13;--fg:#e8f0e8;--muted:#9fb3a3;--accent:#7fca93;--on:#0d1a11;--line:#2b3d30;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--accent);color:var(--on);border-radius:12px;padding:28px 20px;text-align:center}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0}
+h1{font-size:2rem;line-height:1.15}
+header p{margin:8px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+nav button{font:inherit;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer}
+nav button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+h2{color:var(--accent);font-size:1.35rem;margin-top:24px}
+ul{list-style:none;padding:0;margin:4px 0}
+li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+li span{min-width:0}
+small{display:block;color:var(--muted)}
+b{white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{margin-top:28px;color:var(--muted);text-align:center}
+</style>
+<main>
+<header><h1>Ente Veedu Homestay</h1><p>Veettile ruchi, fresh aayi</p></header>
+<nav id="nav" aria-label="Menu sections"></nav>
+<div id="menu"></div>
+<footer>Sample menu and prices. Food order cheyyan reception-il parayuka.<br>Phone: (number ivide)</footer>
+</main>
+<script>
+// Dishes and prices ivide maattam
+const menu={
+"Breakfast":[["Puttu & Kadala Curry","Steamed rice cake, black chickpea curry",80],["Appam & Stew","3 appam, vegetable stew",100],["Idiyappam & Egg Curry","String hoppers, egg roast",100]],
+"Lunch":[["Kerala Meals","Rice, sambar, thoran, pickle, pappadam",120],["Fish Curry Meals","Meals with fish curry",180],["Chicken Biryani","Raita and pickle",200]],
+"Snacks & Drinks":[["Pazhampori","2 pieces",40],["Chaya","Milk tea",15],["Lime Juice","Fresh",30]],
+"Dinner":[["Chapati & Chicken Curry","3 chapati",170],["Porotta & Beef Fry","3 porotta",200],["Kanji & Payar","Rice gruel, green gram",90]]
+};
+const box=document.getElementById("menu"),nav=document.getElementById("nav");
+function show(pick){
+ box.innerHTML=Object.entries(menu).filter(([k])=>pick==="All"||k===pick).map(([k,v])=>`<h2>${k}</h2><ul>${v.map(([n,d,p])=>`<li><span>${n}<small>${d}</small></span><b>₹${p}</b></li>`).join("")}</ul>`).join("");
+ nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===pick));
+}
+["All",...Object.keys(menu)].forEach(k=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>show(k);nav.append(b)});
+show("All");
+</script>
+
+</body></html>
